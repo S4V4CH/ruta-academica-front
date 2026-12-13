@@ -11,7 +11,7 @@ const clave = ({ oc, cr }) => `${oc.oferta}|${oc.competencia}|${cr.rol}` // iden
 export default function Ruta({ modo, setModo, seleccion, setSeleccion }) {
   const [umbral, setUmbral] = useState(0.5)
   const [verTransversal, setVerTransversal] = useState(false)
-  const [tipos, setTipos] = useState(['materia', 'electiva', 'certificacion']) // tipos de oferta visibles
+  const [tipos, setTipos] = useState(['materia', 'electiva', 'curso', 'certificacion']) // tipos de oferta visibles
   const [texto, setTexto] = useState('') // lo escrito en el buscador
   const [camino, setCamino] = useState('') // camino elegido en el panel; vacío = el más fuerte
   const [verTodas, setVerTodas] = useState('') // id de la selección cuyas ofertas se despliegan todas
@@ -74,7 +74,7 @@ export default function Ruta({ modo, setModo, seleccion, setSeleccion }) {
   const filtros = (
     <div className="tarjeta filtros">
       <b>Mostrar</b>
-      {[['materia', 'Materias'], ['electiva', 'Electivas'], ['certificacion', 'Certificaciones (ejemplo)']].map(([tipo, etiqueta]) => (
+      {[['materia', 'Materias'], ['electiva', 'Electivas'], ['curso', 'Cursos complementarios (ejemplo)'], ['certificacion', 'Certificaciones (ejemplo)']].map(([tipo, etiqueta]) => (
         <label key={tipo} className="filtro">
           <input
             type="checkbox" checked={tipos.includes(tipo)}
@@ -106,7 +106,7 @@ export default function Ruta({ modo, setModo, seleccion, setSeleccion }) {
           <div className="contenedor">
             <div>
               <h1 className="grande">¿Hacia dónde te lleva cada materia?</h1>
-              <p>Conecta las materias, electivas y certificaciones del plan con las competencias que desarrollan y los roles profesionales a los que acercan. Elige por dónde empezar.</p>
+              <p>Conecta las materias, electivas, cursos complementarios y certificaciones con las competencias que desarrollan y los roles profesionales a los que acercan. Elige por dónde empezar.</p>
             </div>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function Ruta({ modo, setModo, seleccion, setSeleccion }) {
               />
               <datalist id="lista-oferta">
                 {ofertaVis.map((o) => (
-                  <option key={o.id} value={o.nombre}>{o.tipo === 'materia' ? `Materia · nivel sugerido ${o.semestre}` : o.tipo === 'electiva' ? 'Electiva' : 'Certificación (ejemplo)'}</option>
+                  <option key={o.id} value={o.nombre}>{o.tipo === 'materia' ? `Materia · nivel sugerido ${o.semestre}` : o.tipo === 'electiva' ? 'Electiva' : o.tipo === 'curso' ? 'Curso complementario (ejemplo)' : 'Certificación (ejemplo)'}</option>
                 ))}
               </datalist>
               <div className="chips">
@@ -234,7 +234,7 @@ export default function Ruta({ modo, setModo, seleccion, setSeleccion }) {
 
         <footer>
           <p>Fuerza de un camino = qué tanto la oferta desarrolla la competencia × qué tan importante es la competencia para el rol.</p>
-          <p>Datos: pensum, electivas y perfil ocupacional oficiales. Pesos competencia → rol basados en O*NET 31.0 (onetcenter.org, CC BY 4.0) cuando hay un equivalente; el resto de pesos, las competencias, los roles extra y las certificaciones son propuestas por validar.</p>
+          <p>Datos: pensum, electivas y perfil ocupacional oficiales. Pesos competencia → rol basados en O*NET 31.0 (onetcenter.org, CC BY 4.0) cuando hay un equivalente; el resto de pesos, las competencias y los roles extra son propuestas por validar; los cursos complementarios y las certificaciones son ejemplos.</p>
         </footer>
       </div>
     </>
