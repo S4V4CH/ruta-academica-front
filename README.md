@@ -36,4 +36,9 @@ src/
   styles.css       identidad institucional
 ```
 
-La documentación del proyecto (decisiones, fórmulas, origen de los datos y límites) está en el repo del back, en `Docs and md/contexto-reto-tecnico.md`.
+La documentación del proyecto (decisiones, fórmulas, origen de los datos y límites) está en la carpeta de entrega (Google Drive).
+
+- **Carpeta de entrega (Drive):** _enlace pendiente_
+- **Aplicación publicada:** https://35-222-148-12.sslip.io
+- **Tablero Kanban (Trello):** https://trello.com/b/tYWI9bCv
+- **API y datos:** https://github.com/S4V4CH/ruta-academica-back
