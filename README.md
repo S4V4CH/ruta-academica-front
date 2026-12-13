@@ -1,0 +1,36 @@
+# Ruta académica · front
+
+Interfaz de Ruta académica, el prototipo para Ingeniería de Sistemas de la Universidad Católica Luis Amigó (reto técnico de la Unidad de Estrategia del Dato y Analítica). Es solo interfaz: todos los datos vienen de la API del repo `ruta-academica-back`.
+
+## Vistas
+
+- **Ruta:** grafo materia → competencia → rol. Se explora por materia o por rol, y el panel "Por qué este camino" muestra los pesos y su evidencia. Cada elección se registra como evento anónimo para el tablero.
+- **Pasaporte:** perfil de logros de un estudiante: nivel por competencia, fortalezas, mejores materias, afinidad con su rol y resumen para la hoja de vida.
+- **Tablero:** hallazgos del plan (datos oficiales) e interés de los estudiantes (simulados más los registrados en vivo), siempre agregado.
+
+## Cómo ejecutarlo
+
+Requisitos: Node 18 o superior, y el back corriendo (`npm start` en `ruta-academica-back`, puerto 3000).
+
+```
+npm install
+npm run dev     # http://localhost:5173 (el proxy de Vite envía /api al puerto 3000)
+npm run build   # versión estática en dist/
+```
+
+Si el back está en otra dirección, compila con `VITE_API_URL=https://dirección-del-back npm run build`, y en el back configura `ORIGEN` con la dirección del front.
+
+## Estructura
+
+```
+src/
+  App.jsx          pestañas, estado compartido y carga del catálogo
+  datos.js         único punto de acceso a la API
+  Ruta.jsx         cálculo de la ruta y panel del camino
+  Grafo.jsx        dibujo del grafo (SVG)
+  Pasaporte.jsx    perfil del estudiante (los niveles llegan calculados desde el back)
+  Tablero.jsx      indicadores institucionales (agregados del back)
+  styles.css       identidad institucional
+```
+
+La documentación del proyecto (decisiones, fórmulas, origen de los datos y límites) está en el repo del back, en `Docs and md/contexto-reto-tecnico.md`.
