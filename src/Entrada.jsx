@@ -22,7 +22,7 @@ export default function Entrada({ alEntrar, expirada }) {
         <div className="contenedor">
           <div>
             <h1 className="grande">Bienvenido a tu ruta académica</h1>
-            <p>Elige una cuenta de demostración para entrar. Son cuentas sin contraseña y los estudiantes son simulados.</p>
+            <p>Elige tu cuenta para entrar.</p>
           </div>
         </div>
       </div>
@@ -34,7 +34,7 @@ export default function Entrada({ alEntrar, expirada }) {
             <h2>Soy estudiante</h2>
             <p>Tu pasaporte de competencias, tus caminos según tus gustos y tu desempeño, y la ruta del plan.</p>
             <label>
-              Estudiante simulado
+              Estudiante
               <select value={id} onChange={(e) => setId(e.target.value)}>
                 {lista.map((e) => <option key={e.id} value={e.id}>{e.alias} · semestre {e.semestre}</option>)}
               </select>

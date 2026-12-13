@@ -11,7 +11,7 @@ const etiquetaTipo = { materia: 'Materia', electiva: 'Electiva', curso: 'Curso',
 export default function Grafo({
   modo, seleccion, elegir,
   ofertaNodos, compNodos, rolNodos, aristasOC, aristasCR,
-  caminos, elegido, setCamino,
+  caminos, elegido, setCamino, aprobadas,
 }) {
   const max = Math.max(ofertaNodos.length, compNodos.length, rolNodos.length)
   const alto = max * PASO + TOP + 10
@@ -23,6 +23,8 @@ export default function Grafo({
 
   // Las aristas y nodos del camino elegido se resaltan en naranja
   const enCaminoOC = (r) => r.oferta === elegido?.oc.oferta && r.competencia === elegido?.oc.competencia
+  // Lo aprobado por el estudiante va en azul y lo que le falta en gris. El admin (aprobadas = null) lo ve todo en azul.
+  const tiene = (id) => !aprobadas || aprobadas.has(id)
   const enCaminoCR = (r) => r.competencia === elegido?.cr.competencia && r.rol === elegido?.cr.rol
 
   return (
@@ -31,29 +33,32 @@ export default function Grafo({
       <text className="col-titulo" x={XC} y={16}>Competencias</text>
       <text className="col-titulo" x={XR} y={16}>Roles</text>
 
-      {/* Curvas: de la derecha de un nodo a la izquierda del siguiente, grosor según la fuerza.
+      {/* Curvas: de la derecha de un nodo a la izquierda del siguiente; grosor e intensidad según la fuerza.
+          Las del camino resaltado se dibujan al final para que el naranja quede encima.
           Al tocar una, se elige el camino más fuerte que pasa por ella (caminos ya viene ordenado). */}
-      {aristasOC.map((r) => (
+      {[...aristasOC.filter((r) => !enCaminoOC(r)), ...aristasOC.filter(enCaminoOC)].map((r) => (
         <path
           key={r.oferta + r.competencia}
-          className={`arista ${enCaminoOC(r) ? 'camino' : ''}`}
+          className={`arista ${tiene(r.oferta) ? '' : 'pendiente'} ${enCaminoOC(r) ? 'camino' : ''}`}
           strokeWidth={1 + r.peso * 4}
+          strokeOpacity={0.3 + r.peso * 0.5}
           onClick={() => setCamino(caminos.find((k) => k.oc === r))}
           d={`M ${XO + ANCHO} ${yOferta[r.oferta] + ALTO / 2} C ${(XO + ANCHO + XC) / 2} ${yOferta[r.oferta] + ALTO / 2}, ${(XO + ANCHO + XC) / 2} ${yComp[r.competencia] + ALTO / 2}, ${XC} ${yComp[r.competencia] + ALTO / 2}`}
         >
-          <title>{`Fuerza ${r.peso}`}</title>
+          <title>{`Fuerza ${Math.round(r.peso * 100)} %`}</title>
         </path>
       ))}
 
-      {aristasCR.map((r) => (
+      {[...aristasCR.filter((r) => !enCaminoCR(r)), ...aristasCR.filter(enCaminoCR)].map((r) => (
         <path
           key={r.competencia + r.rol}
           className={`arista ${enCaminoCR(r) ? 'camino' : ''}`}
           strokeWidth={1 + r.peso * 4}
+          strokeOpacity={0.3 + r.peso * 0.5}
           onClick={() => setCamino(caminos.find((k) => k.cr === r && ofertaNodos.some((o) => o.id === k.oc.oferta)))}
           d={`M ${XC + ANCHO} ${yComp[r.competencia] + ALTO / 2} C ${(XC + ANCHO + XR) / 2} ${yComp[r.competencia] + ALTO / 2}, ${(XC + ANCHO + XR) / 2} ${yRol[r.rol] + ALTO / 2}, ${XR} ${yRol[r.rol] + ALTO / 2}`}
         >
-          <title>{`Fuerza ${r.peso} · ${r.evidencia ?? 'propuesto'}`}</title>
+          <title>{`Fuerza ${Math.round(r.peso * 100)} %${r.evidencia ? ` · ${r.evidencia}` : ''}`}</title>
         </path>
       ))}
 
@@ -62,7 +67,7 @@ export default function Grafo({
       {ofertaNodos.map((o) => (
         <foreignObject key={o.id} x={XO} y={yOferta[o.id]} width={ANCHO} height={ALTO} style={{ overflow: 'visible' }}>
           <button
-            className={`nodo nodo-oferta ${modo === 'interes' && o.id === seleccion ? 'activo' : ''} ${o.id === elegido?.oc.oferta ? 'en-camino' : ''}`}
+            className={`nodo nodo-oferta ${aprobadas?.has(o.id) ? 'aprobada' : ''} ${modo === 'interes' && o.id === seleccion ? 'activo' : ''} ${o.id === elegido?.oc.oferta ? 'en-camino' : ''}`}
             title={o.nombre}
             onClick={() => elegir('interes', o.id)}
           >
@@ -71,7 +76,6 @@ export default function Grafo({
               {etiquetaTipo[o.tipo]}
               {o.semestre ? ` · nivel sugerido ${o.semestre}` : ''}
               {o.transversal ? ' · transversal' : ''}
-              {o.fuente !== 'oficial' ? ` · ${o.fuente}` : ''}
             </span>
           </button>
         </foreignObject>
@@ -94,7 +98,7 @@ export default function Grafo({
             onClick={() => elegir('rol', r.id)}
           >
             <b>{r.nombre}</b>
-            <span>{r.fuente === 'oficial' ? 'Rol oficial' : 'Rol propuesto'}</span>
+            <span>Rol</span>
           </button>
         </foreignObject>
       ))}
