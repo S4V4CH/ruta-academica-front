@@ -3,11 +3,17 @@ import { entrar, pedir } from './datos.js'
 
 // Pantalla de entrada con cuentas de demostración (sin contraseña). El servidor entrega un token y
 // hace cumplir los permisos: el estudiante solo ve su pasaporte y el administrador, el tablero.
-export default function Entrada({ alEntrar }) {
+export default function Entrada({ alEntrar, expirada }) {
   const [lista, setLista] = useState([]) // estudiantes simulados: id, alias y semestre (sin notas)
   const [id, setId] = useState('')
   const [error, setError] = useState(false)
-  useEffect(() => { pedir('/api/estudiantes').then((l) => { setLista(l); setId(l.find((e) => e.semestre === 7).id) }, () => setError(true)) }, [])
+  // Preselecciona al último estudiante que entró en este navegador; si no hay, uno de 7.º semestre
+  useEffect(() => {
+    pedir('/api/estudiantes').then((l) => {
+      setLista(l)
+      setId(l.find((e) => e.id === localStorage.getItem('ultimoEstudiante'))?.id ?? l.find((e) => e.semestre === 7).id)
+    }, () => setError(true))
+  }, [])
   const ir = (tipo) => entrar(tipo, id).then(alEntrar, () => setError(true))
 
   return (
@@ -21,6 +27,7 @@ export default function Entrada({ alEntrar }) {
         </div>
       </div>
       <div className="contenedor flota">
+        {expirada && <p className="tarjeta aviso-encuesta">Tu sesión terminó. Entra de nuevo.</p>}
         {error && <p className="vacio">No se pudo conectar con el servidor. Revisa que el back esté encendido.</p>}
         <div className="fila">
           <section className="tarjeta entrada">

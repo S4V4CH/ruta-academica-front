@@ -8,7 +8,7 @@ const NIVELES = [[0.9, 'Avanzado'], [0.8, 'Competente'], [0.5, 'Intermedio'], [0
 
 // El nivel por competencia (propio y promedio del semestre) lo calcula el back (calculos.mjs):
 // el navegador solo recibe al estudiante consultado, nunca las notas de sus compañeros.
-export default function Pasaporte({ verEnRuta }) {
+export default function Pasaporte({ verEnRuta, verRol, irACaminos }) {
   const [datos, setDatos] = useState(null) // respuesta de /api/pasaporte (el estudiante sale de la sesión)
   const [error, setError] = useState(false)
   const [pestana, setPestana] = useState('competencias')
@@ -108,6 +108,12 @@ export default function Pasaporte({ verEnRuta }) {
       </div>
 
       <div className="contenedor flota">
+        {!est.rolDeclarado && (
+          <div className="tarjeta aviso-encuesta">
+            <p>Tu rol objetivo es simulado. Haz la encuesta para elegir el tuyo y ver qué rol se ajusta a tus gustos y a tu desempeño.</p>
+            <button className="boton-principal" onClick={irACaminos}>Hacer la encuesta</button>
+          </div>
+        )}
         <div className="fila">
           <div className="ancho pila">
             <section className="tarjeta perfil">
@@ -124,7 +130,7 @@ export default function Pasaporte({ verEnRuta }) {
               <div className="chips">
                 <span className="chip-dato">{est.semestre}.º semestre</span>
                 <span className="chip-dato">Cohorte {est.cohorte}</span>
-                <span className="chip-dato">Rol objetivo: {rol.nombre}</span>
+                <span className="chip-dato">{est.rolDeclarado ? 'Rol declarado' : 'Rol simulado'}: {rol.nombre}</span>
               </div>
             </section>
 
@@ -214,6 +220,7 @@ export default function Pasaporte({ verEnRuta }) {
                 <div><small>Afinidad con tu rol, según tus competencias</small><b>{rol.nombre}</b></div>
                 <span className="cifra texto">{Math.round(afinidad * 100)} %</span>
               </div>
+              <button className="boton" onClick={() => verRol(rol.id)}>Ver ruta hacia este rol</button>
             </section>
 
             <section className="tarjeta">

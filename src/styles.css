@@ -66,6 +66,7 @@ h3 { font-size: 16px; color: var(--oscuro); }
 .etiqueta { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
 .etiqueta.oficial { background: #e6f2f5; color: #005f77; }
 .etiqueta.simulado { background: #fdf1e0; color: #8a5000; }
+.etiqueta.registrado { background: #e7f4ea; color: #1e6b34; }
 .etiqueta-alerta { font-style: normal; font-size: 12px; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #fbe9e5; color: #a3361f; }
 .etiqueta-rol { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--rol); color: var(--rol-texto); }
 input[type="search"], select { font: inherit; font-size: 16px; height: 48px; padding: 0 12px; border: 1px solid #b9c6c9; border-radius: 8px; background: #fff; color: var(--texto); width: 100%; }
@@ -182,6 +183,26 @@ footer p { margin: 4px 0; }
 .barra { position: relative; display: block; height: 8px; border-radius: 999px; background: #eef0f0; }
 .barra-relleno { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--azul); }
 .barra-relleno.naranja { background: var(--naranja); }
+/* Mis caminos */
+.encuesta h2 { margin: 0; }
+.encuesta .filtro b { color: var(--azul); }
+.error { color: #a3361f; }
+.aviso-encuesta { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; border-left: 4px solid var(--naranja); }
+.aviso-encuesta p { margin: 0; flex: 1 1 320px; line-height: 1.5; }
+.caminos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.tarjeta-rol { font: inherit; text-align: left; cursor: pointer; gap: 8px; color: var(--texto); }
+.tarjeta-rol:hover, .tarjeta-rol:focus-visible { border-color: var(--azul); }
+.tarjeta-rol small { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--suave); }
+.tarjeta-rol > b { font-size: 20px; color: var(--oscuro); }
+.tarjeta-rol .cifra { color: var(--azul); }
+.tarjeta-rol .ir { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--azul); }
+.muestra { display: inline-block; width: 12px; height: 8px; border-radius: 999px; background: var(--azul); }
+.muestra.naranja { background: var(--naranja); }
+.roles-afinidad { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.roles-afinidad button { width: 100%; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 48px minmax(0, 1fr) 48px; gap: 12px; align-items: center; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--texto); text-align: left; padding: 8px; border-radius: 8px; cursor: pointer; }
+.roles-afinidad button:hover, .roles-afinidad button:focus-visible { background: #e6f2f5; }
+.roles-afinidad .etiqueta-rol { margin-left: 8px; white-space: nowrap; }
+.roles-afinidad .valor { text-align: right; color: var(--suave); font-size: 13px; }
 .barra-grupo { position: absolute; top: -4px; width: 3px; height: 16px; margin-left: -1px; border-radius: 2px; background: var(--naranja); }
 .barras { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .barras li { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 120px; gap: 12px; align-items: center; font-size: 14px; }
@@ -207,6 +228,8 @@ footer p { margin: 4px 0; }
 @media (max-width: 700px) {
   .contenedor { padding: 0 16px; }
   .banda .contenedor { padding-top: 24px; padding-bottom: 96px; }
+  .roles-afinidad button { grid-template-columns: minmax(0, 1fr) 40px; }
+  .roles-afinidad button > b { grid-column: 1 / -1; }
   .banda h1.grande { font-size: 28px; }
   .tarjeta, .destacado { padding: 16px; }
   .grafo-panel svg { min-width: 640px; }

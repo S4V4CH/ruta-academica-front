@@ -12,7 +12,7 @@ export default function Tablero() {
   useEffect(() => { pedir('/api/tablero').then(setT, () => setError(true)) }, [])
   if (error) return <p className="contenedor vacio">No se pudo cargar el tablero.</p>
   if (!t) return <p className="contenedor vacio">Cargando…</p>
-  const { cifras, interes, brecha, ofertasTop, semestres, calor, baja, tarde, pesoFuerte } = t
+  const { declarados, cifras, interes, brecha, ofertasTop, semestres, calor, baja, tarde, pesoFuerte } = t
 
   return (
     <>
@@ -51,6 +51,11 @@ export default function Tablero() {
             <span className="cifra texto">{interes[0].rol.nombre}</span>
             <small className="ayuda">{interes[0].eventos} exploraciones · {interes[0].estudiantes} estudiantes</small>
           </div>
+          <div className="tarjeta" style={{ gap: 4 }}>
+            <span className="ayuda">Encuestas respondidas</span>
+            <span className="cifra encuestas">{cifras.encuestas}</span>
+            <small className="ayuda">interés declarado por los estudiantes · registrado</small>
+          </div>
         </div>
 
         {/* Lo que sale de datos oficiales del plan */}
@@ -85,6 +90,27 @@ export default function Tablero() {
             </table>
           </div>
         </section>
+
+        {/* Lo que declaran los estudiantes en la encuesta (real, no simulado). Solo cuántos eligieron cada rol como favorito. */}
+        {declarados.length > 0 && (
+          <section className="seccion">
+            <div className="seccion-titulo">
+              <h2>Roles declarados en la encuesta</h2><span className="etiqueta registrado">Registrado</span>
+              <span className="ayuda">Rol favorito de cada estudiante que respondió la encuesta. Sin datos individuales.</span>
+            </div>
+            <div className="tarjeta">
+              <ul className="barras declarados">
+                {declarados.map((d) => (
+                  <li key={d.rol.id}>
+                    <span>{d.rol.nombre}</span>
+                    <span className="barra"><span className="barra-relleno" style={{ width: `${(d.n / declarados[0].n) * 100}%` }} /></span>
+                    <span className="valor"><b>{d.n}</b> {d.n === 1 ? 'estudiante' : 'estudiantes'}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* Lo que sale de eventos simulados */}
         <section className="seccion">

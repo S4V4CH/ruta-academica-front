@@ -4,10 +4,11 @@ Interfaz de Ruta académica, el prototipo para Ingeniería de Sistemas de la Uni
 
 ## Vistas
 
-Se entra con una **cuenta de demostración** (sin contraseña): el **estudiante** ve su Pasaporte (inicio) y la Ruta; el **administrador**, el Tablero (inicio) y la Ruta. Los permisos los hace cumplir el back.
+Se entra con una **cuenta de demostración** (sin contraseña): el **estudiante** ve su Pasaporte (inicio), Mis caminos y la Ruta; el **administrador**, el Tablero (inicio) y la Ruta. Los permisos los hace cumplir el back.
 
 - **Ruta:** grafo materia → competencia → rol. Se explora por materia o por rol, y el panel "Por qué este camino" muestra los pesos y su evidencia. Cada elección del estudiante se registra como evento para el tablero.
 - **Pasaporte:** perfil de logros del estudiante que inició sesión: nivel por competencia, fortalezas, mejores materias, afinidad con su rol y resumen para la hoja de vida.
+- **Mis caminos:** encuesta (materias que disfrutaste, de 1 a 3 roles, competencias) y su resultado: el rol que te gusta, el más afín a tus gustos y el más afín a tu desempeño, con los 9 roles comparados. Un clic en un rol abre su ruta.
 - **Tablero:** hallazgos del plan (datos oficiales) e interés de los estudiantes (simulados más los registrados en vivo), siempre agregado.
 
 ## Cómo ejecutarlo
