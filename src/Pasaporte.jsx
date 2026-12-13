@@ -9,15 +9,11 @@ const NIVELES = [[0.9, 'Avanzado'], [0.8, 'Competente'], [0.5, 'Intermedio'], [0
 // El nivel por competencia (propio y promedio del semestre) lo calcula el back (calculos.mjs):
 // el navegador solo recibe al estudiante consultado, nunca las notas de sus compañeros.
 export default function Pasaporte({ verEnRuta }) {
-  const [lista, setLista] = useState([]) // estudiantes para el selector (sin notas)
-  const [id, setId] = useState('')
-  const [datos, setDatos] = useState(null) // respuesta de /api/pasaporte/:id
+  const [datos, setDatos] = useState(null) // respuesta de /api/pasaporte (el estudiante sale de la sesión)
   const [error, setError] = useState(false)
   const [pestana, setPestana] = useState('competencias')
   const [abierta, setAbierta] = useState('') // competencia desplegada con "Para fortalecerla"
-  // Primero la lista (y un estudiante de 7.º por defecto); luego el pasaporte cada vez que cambia el id
-  useEffect(() => { pedir('/api/estudiantes').then((l) => { setLista(l); setId(l.find((e) => e.semestre === 7).id) }, () => setError(true)) }, [])
-  useEffect(() => { if (id) pedir(`/api/pasaporte/${id}`).then(setDatos, () => setError(true)) }, [id])
+  useEffect(() => { pedir('/api/pasaporte').then(setDatos, () => setError(true)) }, [])
   if (error) return <p className="contenedor vacio">No se pudo cargar el pasaporte.</p>
   if (!datos) return <p className="contenedor vacio">Cargando…</p>
 
@@ -107,14 +103,7 @@ export default function Pasaporte({ verEnRuta }) {
             <h1>Pasaporte de competencias</h1>
             <p>Lo que ya ganaste: tus competencias, tus mejores materias y tu perfil.</p>
           </div>
-          <label>
-            Estudiante simulado
-            <select value={id} onChange={(e) => { setId(e.target.value); setAbierta('') }}>
-              {lista.map((e) => (
-                <option key={e.id} value={e.id}>{e.alias} · semestre {e.semestre}</option>
-              ))}
-            </select>
-          </label>
+          <span className="aviso-banda">{est.alias} · semestre {est.semestre} · estudiante simulado</span>
         </div>
       </div>
 

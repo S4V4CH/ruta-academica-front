@@ -13,17 +13,33 @@ export async function cargarCatalogo() {
   OFERTA = Object.fromEntries(oferta.map((o) => [o.id, o]))
 }
 
-// Datos privados: el back solo entrega el estudiante consultado y agregados del tablero
-export const pedir = async (ruta) => {
-  const res = await fetch(`${API}${ruta}`)
+// Sesión de demostración: { token, tipo: 'estudiante' | 'admin', id }. Se guarda en sessionStorage
+// para sobrevivir a una recarga; el servidor es quien decide qué puede ver cada token.
+export let sesion = JSON.parse(sessionStorage.getItem('sesion') ?? 'null')
+const cabeceras = () => ({ 'Content-Type': 'application/json', ...(sesion && { Authorization: `Bearer ${sesion.token}` }) })
+
+export async function entrar(tipo, id) {
+  const res = await fetch(`${API}/api/sesion`, { method: 'POST', headers: cabeceras(), body: JSON.stringify({ tipo, id }) })
+  if (!res.ok) throw new Error(`sesión: ${res.status}`)
+  sesion = await res.json()
+  sessionStorage.setItem('sesion', JSON.stringify(sesion))
+}
+export function salir() {
+  fetch(`${API}/api/salir`, { method: 'POST', headers: cabeceras() }).catch(() => {})
+  sesion = null
+  sessionStorage.removeItem('sesion')
+}
+
+// Datos privados: el back solo entrega lo que la sesión puede ver (su pasaporte o el tablero)
+export const pedir = async (ruta, opciones = {}) => {
+  const res = await fetch(`${API}${ruta}`, { ...opciones, headers: cabeceras() })
   if (!res.ok) throw new Error(`${ruta}: ${res.status}`)
   return res.json()
 }
 
-// Eventos de la Ruta para el tablero. Id anónimo por pestaña del navegador (sessionStorage), sin datos personales.
+// Eventos de la Ruta para el tablero. Solo los registra una sesión de estudiante; el back usa su id y semestre.
 // No se espera la respuesta: si el back falla, la Ruta sigue igual.
-// (randomUUID solo existe en contextos seguros: https o localhost; si no, un id aleatorio corto)
-const sesion = sessionStorage.getItem('sesion') ?? (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2))
-sessionStorage.setItem('sesion', sesion)
-export const registrarEvento = (tipo, objeto) =>
-  fetch(`${API}/api/eventos`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estudiante: sesion, tipo, objeto }) }).catch(() => {})
+export const registrarEvento = (tipo, objeto) => {
+  if (sesion?.tipo !== 'estudiante') return
+  fetch(`${API}/api/eventos`, { method: 'POST', headers: cabeceras(), body: JSON.stringify({ tipo, objeto }) }).catch(() => {})
+}

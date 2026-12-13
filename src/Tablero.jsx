@@ -151,7 +151,7 @@ export default function Tablero() {
         </section>
 
         <footer>
-          <p>Eventos simulados (herramientas/simular.mjs en el back) más los registrados en vivo desde la Ruta; estos no traen semestre y no entran en el mapa de calor. Ofertas, pesos materia → competencia y cobertura: datos del plan (algunos pesos por validar). Pesos competencia → rol: O*NET 31.0 cuando hay equivalente.</p>
+          <p>Eventos simulados (herramientas/simular.mjs en el back) más los registrados en vivo desde la Ruta por los estudiantes que inician sesión (con su semestre). Ofertas, pesos materia → competencia y cobertura: datos del plan (algunos pesos por validar). Pesos competencia → rol: O*NET 31.0 cuando hay equivalente.</p>
         </footer>
       </div>
     </>
